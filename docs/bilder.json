@@ -33,8 +33,8 @@
     "plats": "Danmark"
   },
   {
-    "fil": "bilder/natur/fja%CC%88llsommar20210801.webp",
-    "thumb": "bilder/natur/fja%CC%88llsommar20210801-thumb.webp",
+    "fil": "bilder/natur/fjallsommar20210801-f125d63db5.webp",
+    "thumb": "bilder/natur/fjallsommar20210801-f125d63db5-thumb.webp",
     "titel": "En liten bäck",
     "alt": "En liten bäck som linner genom skogen",
     "kategori": "Natur",
@@ -85,6 +85,17 @@
     "ordning": 1,
     "utvald": false,
     "datum": "20201001",
+    "plats": ""
+  },
+  {
+    "fil": "bilder/vardag/movingTrain181109.webp",
+    "thumb": "bilder/vardag/movingTrain181109-thumb.webp",
+    "titel": "movingTrain181109",
+    "alt": "movingTrain181109",
+    "kategori": "Vardag",
+    "ordning": 1,
+    "utvald": false,
+    "datum": "",
     "plats": ""
   },
   {

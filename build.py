@@ -1,5 +1,7 @@
 """Bygg @matildasbilder lokalt med python build.py och Pillow."""
 import json
+import re
+import unicodedata
 from io import BytesIO
 from hashlib import sha256
 from pathlib import Path
@@ -53,6 +55,21 @@ def convert(source, targets):
             write(target, buf.getvalue())
 
 
+def nfc(name):
+    # Samma bokstav kan lagras som ett eller flera Unicode-tecken.
+    return unicodedata.normalize("NFC", name)
+
+
+def web_name(name, identity):
+    # Behåll enkla URL:er. Särskilj t.ex. "sjo", "sjö" och "sjå".
+    if re.fullmatch(r"[a-zA-Z0-9._-]+", name):
+        return name
+    plain = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    slug = re.sub(r"[^a-zA-Z0-9._-]+", "-", plain).strip("._-") or "foto"
+    code = sha256(nfc(identity).encode()).hexdigest()[:10]
+    return f"{slug[:180]}-{code}"
+
+
 def main():
     ORIGINAL.mkdir(exist_ok=True)
     files = sorted(p for p in ORIGINAL.glob("*/*") if p.is_file()
@@ -64,16 +81,23 @@ def main():
     cache = read(CACHE, {})
     photos, metadata, jobs = [], {}, []
     used = set()
+    # Behåll den befintliga stavningen i metadata även efter byte av filsystem.
+    paths = {nfc(p.stem): p for p in (ROOT / "metadata").glob("*.json")}
+    keys = {}
     for source in files:
-        folder = source.parent.name
-        path = ROOT / "metadata" / (folder + ".json")
+        folder = nfc(source.parent.name)
+        path = paths.get(folder, ROOT / "metadata" / (folder + ".json"))
         if path not in metadata:
             metadata[path] = read(path, {"namn": folder.capitalize(), "ordning": 1, "bilder": {}})
+            keys[path] = {nfc(k): k for k in metadata[path]["bilder"]}
         category = metadata[path]
-        entry = category["bilder"].setdefault(source.name, {
+        name = keys[path].get(nfc(source.name), nfc(source.name))
+        entry = category["bilder"].setdefault(name, {
             "titel": "", "alt": "", "datum": "", "plats": "", "utvald": False
         })
-        targets = [OUT / "bilder" / folder / (source.stem + suffix + ".webp")
+        web_folder = web_name(folder, folder)
+        stem = web_name(source.stem, source.name)
+        targets = [OUT / "bilder" / web_folder / (stem + suffix + ".webp")
                    for suffix, _, _ in VARIANTS]
         for target in targets:
             key = str(target).casefold()
@@ -94,7 +118,7 @@ def main():
     for source, targets in jobs:
         key = source.relative_to(ORIGINAL).as_posix()
         with source.open("rb") as stream:
-            digest = sha256(str((VARIANTS, PHOTOGRAPHER)).encode())
+            digest = sha256(str((VARIANTS, PHOTOGRAPHER, targets[0].relative_to(OUT).as_posix())).encode())
             for chunk in iter(lambda: stream.read(1024 * 1024), b""):
                 digest.update(chunk)
         if cache.get(key) != digest.hexdigest() or not all(p.is_file() for p in targets):

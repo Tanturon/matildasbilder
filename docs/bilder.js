@@ -24,11 +24,11 @@ const bilder = [
     false
   ],
   [
-    "natur/fja%CC%88llsommar20210801.webp",
+    "natur/fjallsommar20210801-f125d63db5.webp",
     "En liten bäck",
     "Natur",
     "En liten bäck som linner genom skogen",
-    "natur/fja%CC%88llsommar20210801-thumb.webp",
+    "natur/fjallsommar20210801-f125d63db5-thumb.webp",
     false
   ],
   [
@@ -61,6 +61,14 @@ const bilder = [
     "Tradgard",
     "Tomater som ligger och mognar i ett fönster",
     "tradgard/tomater201001-thumb.webp",
+    false
+  ],
+  [
+    "vardag/movingTrain181109.webp",
+    "movingTrain181109",
+    "Vardag",
+    "movingTrain181109",
+    "vardag/movingTrain181109-thumb.webp",
     false
   ],
   [
