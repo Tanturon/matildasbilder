@@ -17,7 +17,7 @@ const bilder = [
   ],
   [
     "arkitektur/danmark190702.webp",
-    "Vidnkraftverk i Danmark",
+    "Vindkraftverk i Danmark",
     "Arkitektur",
     "VIndkraftverk på ett fält i Danmark",
     "arkitektur/danmark190702-thumb.webp",
