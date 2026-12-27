@@ -1,0 +1,27 @@
+{
+  "namn": "Arkitektur",
+  "ordning": 1,
+  "bilder": {
+    "danmark190702.jpg": {
+      "titel": "Vidnkraftverk i Danmark",
+      "alt": "VIndkraftverk på ett fält i Danmark",
+      "datum": "20190702",
+      "plats": "Danmark",
+      "utvald": false
+    },
+    "Barcelona170927.jpg": {
+      "titel": "Barcelona",
+      "alt": "Bild från Barcelona",
+      "datum": "20170927",
+      "plats": "Barcelona",
+      "utvald": false
+    },
+    "HogaKusten170903.jpg": {
+      "titel": "Högakustenbron",
+      "alt": "Högakustenbron",
+      "datum": "20170903",
+      "plats": "",
+      "utvald": false
+    }
+  }
+}

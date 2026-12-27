@@ -1,0 +1,20 @@
+{
+  "namn": "Tradgard",
+  "ordning": 1,
+  "bilder": {
+    "humla260920.jpg": {
+      "titel": "En humla",
+      "alt": "En humla på en blomma",
+      "datum": "20260920",
+      "plats": "",
+      "utvald": true
+    },
+    "tomater201001.jpg": {
+      "titel": "Tomater",
+      "alt": "Tomater som ligger och mognar i ett fönster",
+      "datum": "20201001",
+      "plats": "",
+      "utvald": false
+    }
+  }
+}

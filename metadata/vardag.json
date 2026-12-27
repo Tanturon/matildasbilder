@@ -1,0 +1,13 @@
+{
+  "namn": "Vardag",
+  "ordning": 1,
+  "bilder": {
+    "sthlmByNight171107.jpg": {
+      "titel": "Stockholm By Night",
+      "alt": "Bild från Djurgården, Stockholm i månsken",
+      "datum": "20171107",
+      "plats": "",
+      "utvald": false
+    }
+  }
+}

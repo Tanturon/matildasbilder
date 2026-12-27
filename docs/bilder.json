@@ -1,0 +1,101 @@
+[
+  {
+    "fil": "bilder/arkitektur/Barcelona170927.webp",
+    "thumb": "bilder/arkitektur/Barcelona170927-thumb.webp",
+    "titel": "Barcelona",
+    "alt": "Bild från Barcelona",
+    "kategori": "Arkitektur",
+    "ordning": 1,
+    "utvald": false,
+    "datum": "20170927",
+    "plats": "Barcelona"
+  },
+  {
+    "fil": "bilder/arkitektur/HogaKusten170903.webp",
+    "thumb": "bilder/arkitektur/HogaKusten170903-thumb.webp",
+    "titel": "Högakustenbron",
+    "alt": "Högakustenbron",
+    "kategori": "Arkitektur",
+    "ordning": 1,
+    "utvald": false,
+    "datum": "20170903",
+    "plats": ""
+  },
+  {
+    "fil": "bilder/arkitektur/danmark190702.webp",
+    "thumb": "bilder/arkitektur/danmark190702-thumb.webp",
+    "titel": "Vidnkraftverk i Danmark",
+    "alt": "VIndkraftverk på ett fält i Danmark",
+    "kategori": "Arkitektur",
+    "ordning": 1,
+    "utvald": false,
+    "datum": "20190702",
+    "plats": "Danmark"
+  },
+  {
+    "fil": "bilder/natur/fja%CC%88llsommar20210801.webp",
+    "thumb": "bilder/natur/fja%CC%88llsommar20210801-thumb.webp",
+    "titel": "En liten bäck",
+    "alt": "En liten bäck som linner genom skogen",
+    "kategori": "Natur",
+    "ordning": 1,
+    "utvald": false,
+    "datum": "20210801",
+    "plats": "Härjedalen"
+  },
+  {
+    "fil": "bilder/natur/flugsvamp210911.webp",
+    "thumb": "bilder/natur/flugsvamp210911-thumb.webp",
+    "titel": "Liten flugsvamp",
+    "alt": "Bild på en liten flugsvamp i skogen",
+    "kategori": "Natur",
+    "ordning": 1,
+    "utvald": false,
+    "datum": "20210911",
+    "plats": "Härjedalen"
+  },
+  {
+    "fil": "bilder/natur/svamp190921.webp",
+    "thumb": "bilder/natur/svamp190921-thumb.webp",
+    "titel": "Flugsvamp",
+    "alt": "En flugsvamp utan prockar",
+    "kategori": "Natur",
+    "ordning": 1,
+    "utvald": true,
+    "datum": "20190921",
+    "plats": "Härjedalen"
+  },
+  {
+    "fil": "bilder/tradgard/humla260920.webp",
+    "thumb": "bilder/tradgard/humla260920-thumb.webp",
+    "titel": "En humla",
+    "alt": "En humla på en blomma",
+    "kategori": "Tradgard",
+    "ordning": 1,
+    "utvald": true,
+    "datum": "20260920",
+    "plats": ""
+  },
+  {
+    "fil": "bilder/tradgard/tomater201001.webp",
+    "thumb": "bilder/tradgard/tomater201001-thumb.webp",
+    "titel": "Tomater",
+    "alt": "Tomater som ligger och mognar i ett fönster",
+    "kategori": "Tradgard",
+    "ordning": 1,
+    "utvald": false,
+    "datum": "20201001",
+    "plats": ""
+  },
+  {
+    "fil": "bilder/vardag/sthlmByNight171107.webp",
+    "thumb": "bilder/vardag/sthlmByNight171107-thumb.webp",
+    "titel": "Stockholm By Night",
+    "alt": "Bild från Djurgården, Stockholm i månsken",
+    "kategori": "Vardag",
+    "ordning": 1,
+    "utvald": false,
+    "datum": "20171107",
+    "plats": ""
+  }
+]

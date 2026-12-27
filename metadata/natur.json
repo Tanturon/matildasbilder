@@ -1,0 +1,27 @@
+{
+  "namn": "Natur",
+  "ordning": 1,
+  "bilder": {
+    "fjällsommar20210801.jpg": {
+      "titel": "En liten bäck",
+      "alt": "En liten bäck som linner genom skogen",
+      "datum": "20210801",
+      "plats": "Härjedalen",
+      "utvald": false
+    },
+    "flugsvamp210911.jpg": {
+      "titel": "Liten flugsvamp",
+      "alt": "Bild på en liten flugsvamp i skogen",
+      "datum": "20210911",
+      "plats": "Härjedalen",
+      "utvald": false
+    },
+    "svamp190921.jpg": {
+      "titel": "Flugsvamp",
+      "alt": "En flugsvamp utan prockar",
+      "datum": "20190921",
+      "plats": "Härjedalen",
+      "utvald": true
+    }
+  }
+}

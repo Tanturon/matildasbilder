@@ -2,9 +2,10 @@ const välj = s => document.querySelector(s);
 const ruta = välj("dialog");
 let urval, index;
 
-function foto([fil, titel, kategori, alt]) {
+function foto([fil, titel, kategori, alt, thumb], liten = false) {
   const img = new Image();
-  img.src = "bilder/" + fil;
+  if (liten) img.loading = "lazy";
+  img.src = "bilder/" + (liten && thumb ? thumb : fil);
   img.alt = alt || titel;
   return img;
 }
@@ -28,23 +29,27 @@ ruta.onkeydown = e => {
 function filtrera(val) {
   for (const knapp of välj("nav").children)
     knapp.setAttribute("aria-pressed", knapp.textContent === val);
-  urval = bilder.filter(b => val === "Alla" || b[2] === val);
+  urval = val === "Utvalda" ? bilder.filter(b => b[5]) : bilder.filter(b => val === "Alla" || b[2] === val);
   välj("main").replaceChildren(...urval.map((bild, i) => {
     const knapp = document.createElement("button");
     const titel = document.createElement("strong");
     const kategori = document.createElement("small");
     kategori.textContent = bild[2];
     titel.append(bild[1], kategori);
-    knapp.append(foto(bild), titel);
+    knapp.append(foto(bild, true), titel);
     knapp.onclick = () => visa(i);
     return knapp;
   }));
 }
 
-for (const val of new Set(["Alla", ...bilder.map(b => b[2])])) {
+// Visa urvalet först när minst ett foto är markerat.
+const filter = new Set(["Alla", ...bilder.map(b => b[2])]);
+const start = bilder.some(b => b[5]) ? "Utvalda" : "Alla";
+if (start === "Utvalda") filter.add(start);
+for (const val of filter) {
   const knapp = document.createElement("button");
   knapp.textContent = val;
   knapp.onclick = () => filtrera(val);
   välj("nav").append(knapp);
 }
-filtrera("Alla");
+filtrera(start);
