@@ -1,1 +1,15 @@
 xREADME.md
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Original photographs
+original/
+
+# Build cache
+.build-cache.json
+
+# macOS
+.DS_Store

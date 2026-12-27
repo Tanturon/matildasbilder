@@ -1,0 +1,43 @@
+:root {
+  --bakgrund:#1C1F22;
+  --text:#F2F0ED;
+  --detalj:#9A9EA3;
+  --linje:#33373B;
+  --ockra:#E8B94B;
+}
+* {box-sizing:border-box}
+body {margin:auto; width:90%; max-width:1600px; background:var(--bakgrund); color:var(--text); font:15px Arial,sans-serif}
+header,nav,dialog div {display:flex; align-items:center; justify-content:space-between}
+header {padding:3.2vw 0 2.4vw; border-bottom:1px solid var(--linje); margin-bottom:2.4vw}
+h1 {font:normal clamp(38px,4vw,70px) Georgia,serif; letter-spacing:-.055em; margin:0}
+span {color:var(--ockra)}
+nav {gap:clamp(18px,2.4vw,46px); flex-wrap:wrap}
+button {border:none; padding:0; color:inherit; font:inherit; background:none; cursor:pointer}
+button:focus-visible {outline:2px solid var(--ockra); outline-offset:4px}
+nav button {padding:11px 0; color:var(--detalj); border-bottom:2px solid transparent}
+nav button:hover {color:var(--text)}
+[aria-pressed=true] {color:var(--ockra); border-color:currentColor}
+/* Bred och smal bild byter plats på varannan rad. */
+main {display:grid; grid-template-columns:repeat(5,1fr); gap:3vw 2vw; padding-bottom:6vw}
+main button {grid-column:span 2; text-align:left; min-width:0}
+main button:is(:nth-child(4n+1),:nth-child(4n)) {grid-column:span 3}
+main img {display:block; width:100%; height:min(37vw,660px); object-fit:cover; transition:filter .25s}
+main button:hover img {filter:brightness(1.1)}
+strong {display:flex; align-items:center; justify-content:space-between; margin-top:14px; gap:8px; font:normal clamp(20px,1.65vw,32px) Georgia,serif}
+small {font:12px Arial,sans-serif; letter-spacing:.08em; color:var(--detalj)}
+body:has(dialog[open]) {overflow:hidden}
+dialog {background:var(--bakgrund); color:inherit; border:0; padding:0; width:100%; max-width:none; height:100dvh; max-height:none}
+dialog[open] {display:grid; grid-template-rows:60px 1fr 80px; justify-items:center}
+dialog img {width:94vw; height:calc(100dvh - 140px); object-fit:contain}
+dialog button {font-size:30px; width:56px; height:56px}
+dialog button:hover {color:var(--ockra)}
+#close {justify-self:end; margin-right:2vw}
+dialog div {width:min(96vw,540px); text-align:center}
+@media(max-width:760px){
+  header {align-items:start; flex-direction:column; padding:28px 0 14px; gap:14px; margin-bottom:22px}
+  nav {font-size:14px; gap:6px 20px}
+  main {display:block}
+  main button {width:100%; margin-bottom:32px}
+  main img {height:auto}
+  strong {margin-top:10px}
+}
