@@ -17,14 +17,17 @@ button:focus-visible {outline:2px solid var(--ockra); outline-offset:4px}
 nav button {padding:11px 0; color:var(--detalj); border-bottom:2px solid transparent}
 nav button:hover {color:var(--text)}
 [aria-pressed=true] {color:var(--ockra); border-color:currentColor}
-/* Bred och smal bild byter plats på varannan rad. */
-main {display:grid; grid-template-columns:repeat(5,1fr); gap:3vw 2vw; padding-bottom:6vw}
-main button {grid-column:span 2; text-align:left; min-width:0}
-main button:is(:nth-child(4n+1),:nth-child(4n)) {grid-column:span 3}
-main img {display:block; width:100%; height:min(37vw,660px); object-fit:cover; transition:filter .25s}
+/* Endast översikten. Bildvisaren har egna mått. */
+main {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px clamp(14px,1.6vw,28px); align-items:start; padding-bottom:40px}
+main button {text-align:left; min-width:0; overflow-wrap:anywhere; cursor:zoom-in}
+main img {display:block; width:100%; height:auto; transition:filter .25s}
 main button:hover img {filter:brightness(1.1)}
-strong {display:flex; align-items:center; justify-content:space-between; margin-top:14px; gap:8px; font:normal clamp(20px,1.65vw,32px) Georgia,serif}
-small {font:12px Arial,sans-serif; letter-spacing:.08em; color:var(--detalj)}
+strong {display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; margin-top:10px; gap:5px 12px; font:normal clamp(18px,1.35vw,23px) Georgia,serif}
+small {font:12px Arial,sans-serif; letter-spacing:.05em; color:var(--detalj)}
+@media(max-width:1150px){
+  main {grid-template-columns:repeat(3,minmax(0,1fr))}
+  header {flex-wrap:wrap; gap:12px 30px}
+}
 body:has(dialog[open]) {overflow:hidden}
 dialog {background:var(--bakgrund); color:inherit; border:0; padding:0; width:100%; max-width:none; height:100dvh; max-height:none}
 dialog[open] {display:grid; grid-template-rows:60px 1fr 80px; justify-items:center}
@@ -36,8 +39,18 @@ dialog div {width:min(96vw,540px); text-align:center}
 @media(max-width:760px){
   header {align-items:start; flex-direction:column; padding:28px 0 14px; gap:14px; margin-bottom:22px}
   nav {font-size:14px; gap:6px 20px}
-  main {display:block}
-  main button {width:100%; margin-bottom:32px}
-  main img {height:auto}
-  strong {margin-top:10px}
+  main {grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 12px}
+  strong {display:grid; margin-top:8px; font-size:17px}
 }
+#more {display:block; margin:0 auto 36px; border:1px solid var(--linje); padding:12px 28px}
+#more:hover {color:var(--ockra)}
+#more[hidden] {display:none}
+footer {padding:22px 0; border-top:1px solid var(--linje); font-size:13px; color:var(--detalj)}
+dialog img {touch-action:pan-y pinch-zoom}
+output {overflow:auto; max-height:76px; overflow-wrap:anywhere}
+dialog div button {flex:none}
+
+/* Kolumnantal och mellanrum följer rutnätets brytpunkter. */
+main.flode {position:relative; display:block; box-sizing:content-box}
+main.flode button {position:absolute; top:0; left:0; width:var(--bredd)}
+main.flode img {aspect-ratio:auto 4/3}
