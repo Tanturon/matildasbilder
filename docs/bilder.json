@@ -90,13 +90,13 @@
   {
     "fil": "bilder/vardag/movingTrain181109.webp",
     "thumb": "bilder/vardag/movingTrain181109-thumb.webp",
-    "titel": "movingTrain181109",
-    "alt": "movingTrain181109",
+    "titel": "Moving Train",
+    "alt": "Bild från tunnebanan",
     "kategori": "Vardag",
     "ordning": 1,
     "utvald": false,
-    "datum": "",
-    "plats": ""
+    "datum": "20181109",
+    "plats": "Stockholm"
   },
   {
     "fil": "bilder/vardag/sthlmByNight171107.webp",

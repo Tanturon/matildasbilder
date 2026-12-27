@@ -65,9 +65,9 @@ const bilder = [
   ],
   [
     "vardag/movingTrain181109.webp",
-    "movingTrain181109",
+    "Moving Train",
     "Vardag",
-    "movingTrain181109",
+    "Bild från tunnebanan",
     "vardag/movingTrain181109-thumb.webp",
     false
   ],
